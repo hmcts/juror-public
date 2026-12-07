@@ -3,7 +3,6 @@
 
   var path = require('path')
     , _ = require('lodash')
-    , winston = require('winston')
     , fs = require('fs')
     , merged = []
     , environmentFileName = (process.env.NODE_ENV || 'development')
@@ -69,7 +68,8 @@
         merged = _.merge(merged, require('./' + environmentFileName + '.js'));
       } catch (e) {
         // It isn't accessible
-        winston.error(e);
+        // eslint-disable-next-line no-console
+        console.error(e);
       }
 
 

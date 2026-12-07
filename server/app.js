@@ -5,6 +5,11 @@
 ;(function () {
   'use strict';
 
+  const { AppInsights } = require('./lib/appinsights');
+
+  // Application Insights must start before instrumented modules are loaded.
+  new AppInsights();
+
   const express = require('express');
   const _ = require('lodash');
   const config = require('./config/environment')();
@@ -12,7 +17,6 @@
   const ageSettings = require('./objects/ageSettings').ageSettings;
   const app = express();
   const server = http.createServer(app);
-  const { AppInsights } = require('./lib/appinsights');
   const { Logger } = require('./components/logger');
 
   const pkg = require(__dirname + '/../package.json');
@@ -25,7 +29,6 @@
   let lowerAgeLimitSetting;
 
   // Initialise
-  new AppInsights();
   new Logger(config).initLogger(app);
 
   // Configure express
@@ -111,11 +114,11 @@
     app.server.close();
     await new Promise((res) => setTimeout(res, 5000));
 
-    AppInsights.client()?.flush({
-      callback: () => {
-        process.exit();
-      },
-    });
+    try {
+      await AppInsights.client()?.flush();
+    } finally {
+      process.exit();
+    }
   }
 
   // Handle shutdown
