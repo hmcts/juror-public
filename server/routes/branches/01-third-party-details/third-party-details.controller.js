@@ -51,6 +51,9 @@
       delete req.session.errors;
       delete req.session.formFields;
 
+      req.body.mainPhone = utils.sanitizePhoneNumber(req.body.mainPhone);
+      req.body.otherPhone = utils.sanitizePhoneNumber(req.body.otherPhone);
+
       // Manipulate body to match user session for feedback
       req.body.thirdPartyDetails = {};
       req.body.thirdPartyDetails.contactPhone = req.body.contactPhone;
@@ -378,6 +381,9 @@
       // Reset error and saved field sessions
       delete req.session.errors;
       delete req.session.formFields;
+
+      req.body.mainPhone = utils.sanitizePhoneNumber(req.body.mainPhone);
+      req.body.otherPhone = utils.sanitizePhoneNumber(req.body.otherPhone);
 
       // Manipulate body to match user session for feedback
       req.body.thirdPartyDetails = {};
