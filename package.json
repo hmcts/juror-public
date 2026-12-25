@@ -29,7 +29,7 @@
     "@azure/identity": "^4.14.1",
     "@hmcts/properties-volume": "^1.4.1",
     "applicationinsights": "^2.9.8",
-    "axios": "^1.21.0",
+    "axios": "^1.22.0",
     "basic-auth": "^2.0.1",
     "body-parser": "^2.4.0",
     "compression": "^1.8.2",
