@@ -658,6 +658,9 @@
       delete req.session.errors;
       delete req.session.formFields;
 
+      req.body.primaryPhone = utils.sanitizePhoneNumber(req.body.primaryPhone);
+      req.body.secondaryPhone = utils.sanitizePhoneNumber(req.body.secondaryPhone);
+
       // Create a copy of phone number values for validation without space characters
       req.body.validate =  {
         primaryPhone: req.body.primaryPhone.replace(/ /g, ''),

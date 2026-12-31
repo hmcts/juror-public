@@ -76,6 +76,11 @@
     return object;
   };
 
+  module.exports.sanitizePhoneNumber = function(phoneNumber) {
+    // Some contacts apps include this invisible left-to-right override when copying phone numbers.
+    return phoneNumber.replace(/\u202D/g, '');
+  };
+
   module.exports.transformSubmission = function(responseObject, lang) {
     var fetchValue = function(data, field) {
         var fieldParts = field.split('.')
