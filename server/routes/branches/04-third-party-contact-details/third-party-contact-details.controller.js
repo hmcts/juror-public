@@ -59,6 +59,9 @@
       delete req.session.errors;
       delete req.session.formFields;
 
+      req.body.primaryPhone = utils.sanitizePhoneNumber(req.body.primaryPhone);
+      req.body.secondaryPhone = utils.sanitizePhoneNumber(req.body.secondaryPhone);
+
       // Reset phone fields if not selected
       if (req.body['useJurorPhoneDetails'] === 'No'){
         req.body['primaryPhone'] = '';
